@@ -6,11 +6,11 @@ const AMACContext = createContext(null);
 export const useAMACContext = () => useContext(AMACContext);
 
 export function AMACProvider({children}) {
-    const {user} = useAuth();
+    const {perfil} = useAuth();
 
     const [vacantes, setVacantes] = useState([]);
 
-    const userId = user?.id;
+    const userId = perfil?.id;
 
     // Recibe todos los vacantes
     const getVacantes = async () => {
@@ -29,7 +29,7 @@ export function AMACProvider({children}) {
     const getSpecificVacante = async (id) => {
         // Busqueda lineal why not
 
-        console.log(vacantes)
+        //console.log(vacantes)
         const vac = vacantes.find((v) => v.id == id);
         if (vac != undefined) {
             return vac;
@@ -46,9 +46,20 @@ export function AMACProvider({children}) {
         return vacs.find((v) => v.id == id);
     }
 
+    const postularse = async (id) => {
+        const {error} = await supabase.from('solicitudes')
+            .insert({candidato_id: userId, vacante_id: id});
+
+        if (error) {
+            console.error(error);
+            return error;
+        }
+    }
+
     const value = {
         getVacantes,
-        getSpecificVacante
+        getSpecificVacante,
+        postularse
     };
 
     return <AMACContext.Provider value={value}>
