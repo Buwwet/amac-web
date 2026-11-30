@@ -4,15 +4,21 @@ import { useAuth } from '../context/AuthContext'
 import { useEmpresaVacantes } from '../context/EmpresaVacantesContext'
 import { RUTAS } from '../lib/rutas'
 
-function claseEstatusVacante(estatus) {
-    if (estatus === 'Activa') return 'estado-solicitud estado-aceptado'
-    if (estatus === 'Pausada') return 'estado-solicitud estado-pendiente'
+function claseEstatusVacante(estado) {
+    if (estado === 'activa') return 'estado-solicitud estado-aceptado'
+    if (estado === 'pausada') return 'estado-solicitud estado-pendiente'
     return 'estado-solicitud estado-rechazado'
+}
+
+function etiquetaEstado(estado) {
+    if (estado === 'activa') return 'Activa'
+    if (estado === 'pausada') return 'Pausada'
+    return 'Cerrada'
 }
 
 export default function PanelEmpresa() {
     const { perfil } = useAuth()
-    const { vacantes, cambiarEstatusVacante } = useEmpresaVacantes()
+    const { vacantes, cargando, cambiarEstatusVacante } = useEmpresaVacantes()
     const [busqueda, setBusqueda] = useState('')
 
     useEffect(() => {
@@ -46,9 +52,11 @@ export default function PanelEmpresa() {
                 />
             </div>
 
-            {vacantesFiltradas.length === 0 ? (
+            {cargando ? (
+                <p role="status">Cargando tus vacantes…</p>
+            ) : vacantesFiltradas.length === 0 ? (
                 <div className="tarjeta">
-                    <p>No tienes vacantes que coincidan con tu búsqueda.</p>
+                    <p>No tienes vacantes publicadas todavía.</p>
                 </div>
             ) : (
                 <div className="tarjetas-postulaciones">
@@ -60,14 +68,16 @@ export default function PanelEmpresa() {
                                 Solicitudes recibidas: <strong>{v.aplicantes.length}</strong>
                             </p>
                             <p>Publicada: {v.fechaPublicacion}</p>
-                            <p>{v.ubicacion}</p>
+                            <p>{v.ubicacion} ({v.horario})</p>
                             <p>
                                 Postulación:{' '}
-                                <strong>{v.postulacionTelefono ? `Teléfono (${v.telefono})` : 'En plataforma'}</strong>
+                                <strong>
+                                    {v.telefono_contacto ? `Teléfono (${v.telefono_contacto})` : 'En plataforma'}
+                                </strong>
                             </p>
 
-                            <div className={`${claseEstatusVacante(v.estatus)} elemento-centrado`}>
-                                <p><strong>{v.estatus}</strong></p>
+                            <div className={`${claseEstatusVacante(v.estado)} elemento-centrado`}>
+                                <p><strong>{etiquetaEstado(v.estado)}</strong></p>
                             </div>
 
                             <Link
@@ -86,34 +96,34 @@ export default function PanelEmpresa() {
                                     margin: '0 1rem 0.5rem',
                                 }}
                             >
-                                {v.estatus === 'Activa' && (
+                                {v.estado === 'activa' && (
                                     <button
                                         type="button"
                                         className="btn btn-secundario"
                                         style={{ flex: 1, margin: 0, fontSize: '1.25rem' }}
-                                        onClick={() => cambiarEstatusVacante(v.id, 'Pausada')}
+                                        onClick={() => cambiarEstatusVacante(v.id, 'pausada')}
                                     >
                                         PAUSAR
                                     </button>
                                 )}
 
-                                {v.estatus === 'Pausada' && (
+                                {v.estado === 'pausada' && (
                                     <button
                                         type="button"
                                         className="btn btn-primario"
                                         style={{ flex: 1, margin: 0, fontSize: '1.25rem' }}
-                                        onClick={() => cambiarEstatusVacante(v.id, 'Activa')}
+                                        onClick={() => cambiarEstatusVacante(v.id, 'activa')}
                                     >
                                         REACTIVAR
                                     </button>
                                 )}
 
-                                {v.estatus !== 'Cerrada' && (
+                                {v.estado !== 'cerrada' && (
                                     <button
                                         type="button"
                                         className="btn btn-secundario"
                                         style={{ flex: 1, margin: 0, fontSize: '1.25rem' }}
-                                        onClick={() => cambiarEstatusVacante(v.id, 'Cerrada')}
+                                        onClick={() => cambiarEstatusVacante(v.id, 'cerrada')}
                                     >
                                         CERRAR VACANTE
                                     </button>
