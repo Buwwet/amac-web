@@ -5,7 +5,7 @@ import PopupGenerico from "../components/PopupGenerico";
 
 
 export default function DetalleVacante() {
-    const {getSpecificVacante} = useAMACContext();
+    const {getSpecificVacante, postularse} = useAMACContext();
     
 
     // TODO: tomar el vacante_id de la url y usarlo para obtener los datos de la vacante.
@@ -37,7 +37,7 @@ export default function DetalleVacante() {
     }
 
     const openSecondPopup = () => {
-        console.log("TODO -> postular via supabase!!")
+        postularse(id);
         setPopup(
             <PopupGenerico 
                 title={"Postulación exitosa"}
