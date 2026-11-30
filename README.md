@@ -25,6 +25,9 @@ Yo aporté los componentes de formularios `Tarjeta`, `GrupoCampos`, `CampoFormul
 además de las reglas de accesibilidad globales de `base.css` (foco visible y enlace "Saltar al contenido").
 También soy responsable de las páginas `login.html` y `registro-candidato.html` y de los componentes que requirieron.
 
+Entrega 3:
+Hice en React las pantallas de inicio de sesión (RF-008), registro de candidato (RF-011, RF-012 y RF-013) y registro de empresa (RF-015), conectadas a Supabase Auth, y el navbar que cambia según la sesión y el rol, con el nombre del usuario y el botón SALIR (RF-009 y RF-010). Todas cumplen con la accesibilidad de RF-050: etiquetas visibles, foco visible y navegación con teclado. También pasé a React los componentes de formulario, corregí RutaProtegida y agregué rutas.js, validaciones.js y vercel.json.
+
 
 # Estilos
 
