@@ -12,13 +12,20 @@ export function AMACProvider({children}) {
 
     const userId = perfil?.id;
 
-    // Recibe todos los vacantes
-    const getVacantes = async () => {
-        const { data, error } = await supabase.from('vacantes').select(`
+    // Recibe todos los vacantes con datos de filtro
+    const getVacantes = async (filtro) => {
+
+        const query = supabase.from('vacantes').select(`
             *,
             perfiles (id, nombre, img_url)
-        `);
-            
+        `).eq('estado', 'activa')
+        .order('creada_en', {ascending: false});
+
+        if (filtro.query) query =
+        query.or(`titulo.ilike.%${filtro.query}%,ubicacion.ilike.%${filtro.query}%`)
+        if (filtro.horario) query = query.eq('horario', filtro.horario)
+
+        const { data, error } = await query;            
 
         if (error) console.log(error); else {
             setVacantes(data);
@@ -36,14 +43,12 @@ export function AMACProvider({children}) {
         }
 
         // No existe! Hay que hacer fetch
-        // HOY APRENDI QUE - setState no es inmediato.
-        const vacs = await getVacantes();  // MEJORA POSIBLE - Un custom query en vez de uno completo.
-        if (vacs == null) {
-            return;
-        }
+        const {data, error} = await supabase.from('vacantes').select("*, perfiles (id, nombre, img_url)")
+            .eq("id", id).single();
+
+        if (error) console.error(error); else
+            return data;
     
-        // Si no lo encontramos esta vez, regresamos null.
-        return vacs.find((v) => v.id == id);
     }
 
     const postularse = async (id) => {

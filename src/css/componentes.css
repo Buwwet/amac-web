@@ -156,6 +156,58 @@ nav a {
     }
 }
 
+.menu-filtro {
+    display: flex;
+    background-color: var(--color-acento);
+
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 3 3rem;
+
+    padding: var(--espacio-s);
+
+    border: solid black 2px;
+    border-radius: 0.75rem;
+
+    display: flex;
+    flex-direction: row;
+
+    label {
+        text-align: center;
+    }
+
+    
+
+    input {
+        width: 100%;
+        background-color: transparent;
+        border: black 1px solid;
+    }
+
+    .item-menu-filtro {
+        display: flex;
+        flex-direction: column;
+
+
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+.centerer {
+    display: flex;
+    justify-content: center;
+}
+@media (min-width: 768px) { /* Escritorio */
+    .menu-filtro {
+        justify-self: center;
+        width: 50%;
+        justify-items: center;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+}
+
 /* COMPONENTES PARA LA PÁGINA index.html */
 .listado-vacantes-items {
     display: flex;
@@ -166,7 +218,7 @@ nav a {
     border: black 2px solid;
     border-radius: var(--radio);
 
-    padding: var(--radio) 0;
+    padding: var(--radio) 2rem;
 
     display: flex;
     flex-direction: column;
@@ -183,6 +235,18 @@ nav a {
     img {
         max-height: 2rem;
     }
+
+
+    .content-vacante {
+        gap: var(--radio);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        justify-content: center;
+        text-align: center;
+    }
 }
 
 @media (min-width: 768px) { /* Escritorio */
@@ -190,6 +254,24 @@ nav a {
         padding: calc(var(--radio) / 3) 0;
         flex-direction: row;
         justify-content: space-around;
+
+        .content-vacante {
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            padding: calc(var(--radio) / 3) 0;
+            flex-direction: row;
+            justify-content: left;
+            gap: calc(var(--radio) * 2);
+            justify-content: left;
+
+            margin-left: 1rem;
+            text-align: left;
+
+
+        }
     }
 }
 
