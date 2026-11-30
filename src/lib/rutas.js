@@ -14,8 +14,9 @@ export const RUTAS = {
     perfilCandidato: '/user/perfil',
     misSolicitudes: '/user/mis-solicitudes',
 
-    // Empresa (páginas aún por pasar a React)
+    // Empresa
     empresaVacantes: '/user/empresa/vacantes',
+    empresaCrearVacante: '/user/empresa/vacantes/nueva',
     empresaSolicitudes: '/user/empresa/solicitudes',
     perfilEmpresa: '/user/empresa/perfil',
 }
@@ -24,6 +25,7 @@ export const RUTAS = {
 // TODO: cuando exista la página del panel de empresa en React,
 // cambiar RUTAS.inicio por RUTAS.empresaVacantes.
 export function rutaInicioPorRol(rol) {
-    if (rol === 'empresa') return RUTAS.inicio
+    if (rol === 'empresa') return RUTAS.empresaVacantes
     return RUTAS.inicio
 }
+
