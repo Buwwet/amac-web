@@ -19,6 +19,9 @@ export const RUTAS = {
     empresaCrearVacante: '/user/empresa/vacantes/nueva',
     empresaSolicitudes: '/user/empresa/solicitudes',
     perfilEmpresa: '/user/empresa/perfil',
+
+    // Admin
+    admin: '/user/admin',
 }
 
 // RF-008: después de iniciar sesión, cada rol va a su página principal.
@@ -26,6 +29,7 @@ export const RUTAS = {
 // cambiar RUTAS.inicio por RUTAS.empresaVacantes.
 export function rutaInicioPorRol(rol) {
     if (rol === 'empresa') return RUTAS.empresaVacantes
+    if (rol === 'admin') return RUTAS.admin
     return RUTAS.inicio
 }
 

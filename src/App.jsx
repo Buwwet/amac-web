@@ -11,6 +11,9 @@ import RegistroEmpresa from "./pages/RegistroEmpresa";
 import PanelEmpresa from "./pages/PanelEmpresa";
 import CrearVacante from "./pages/CrearVacante";
 import SolicitudesVacante from "./pages/SolicitudesVacante";
+import MisSolicitudes from "./pages/MisSolicitudes";
+import PerfilUsuario from "./pages/PerfilUsuario";
+import PanelAdmin from "./pages/PanelAdmin";
 
 export default function App() {
 
@@ -26,6 +29,14 @@ export default function App() {
                     <Route path="" element={<ListaVacantes/>} />
                     <Route path="vacante/*" element={<DetalleVacante/>} />
 
+                    {/* Candidato */}
+                    <Route path="mis-solicitudes" element={
+                        <RutaProtegida rol="candidato"><MisSolicitudes/></RutaProtegida>
+                    } />
+                    <Route path="perfil" element={
+                        <RutaProtegida rol="candidato"><PerfilUsuario/></RutaProtegida>
+                    } />
+
                     {/* Panel de Empresa */}
                     <Route path="empresa/vacantes" element={
                         <RutaProtegida rol="empresa"><PanelEmpresa/></RutaProtegida>
@@ -35,6 +46,14 @@ export default function App() {
                     } />
                     <Route path="empresa/vacantes/:id/solicitudes" element={
                         <RutaProtegida rol="empresa"><SolicitudesVacante/></RutaProtegida>
+                    } />
+                    <Route path="empresa/perfil" element={
+                        <RutaProtegida rol="empresa"><PerfilUsuario/></RutaProtegida>
+                    } />
+
+                    {/* Admin */}
+                    <Route path="admin" element={
+                        <RutaProtegida rol="admin"><PanelAdmin/></RutaProtegida>
                     } />
                 </Routes>
             </main>
