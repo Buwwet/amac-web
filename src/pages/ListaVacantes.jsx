@@ -3,11 +3,8 @@ import VacanteItem from "../components/VacanteItem";
 import { useAMACContext } from "../context/AMACContext";
 
 
-const categorias = [];
-
 export default function ListaVacantes() {
     const AMAC = useAMACContext();
-
     const [query, setQuery] = useState();
     const [horario, setHorario] = useState();
     const [categoria, setCategoria] = useState();
@@ -22,10 +19,9 @@ export default function ListaVacantes() {
         const getVacantes = async () => {
             const nuevos = await AMAC.getVacantes({});
             if (nuevos != null) {
-                console.log(nuevos)
-                setVacantes(nuevos)
+                setVacantes(nuevos);
             }
-        }
+        };
         getVacantes();
     }, []);
 
@@ -59,7 +55,11 @@ export default function ListaVacantes() {
                 return mostrar;
             }
         );
-    }, [vacantes, query, horario, categoria])
+    }, [vacantes, query, horario, categoria]);
+
+    const categoriasDisponibles = useMemo(() => {
+        return [...new Set(vacantes.map((v) => v.categoria).filter(Boolean))];
+    }, [vacantes]);
 
     const filtros = <div className="menu-filtro">
             <div className="item-menu-filtro">
@@ -75,7 +75,12 @@ export default function ListaVacantes() {
 
             <div className="item-menu-filtro">
                 <label htmlFor="categoria">Categoria</label>
-                <input type="text" name="categoria" id="categoria" value={categoria} onChange={(e) => setCategoria(e.target.value)}/>
+                <select name="categoria" id="categoria" onChange={(e) => setCategoria(e.target.value)}>
+                    <option value="">Cualquiera</option>
+                    {categoriasDisponibles.map(c => {
+                        return <option value={c.toLowerCase()}>{c}</option>
+                    })}
+                </select>
             </div>
 
         </div>
@@ -94,6 +99,7 @@ export default function ListaVacantes() {
         </div>
 
         
+
 
         <div className="listado-vacantes-items">
             {filteredVacantes.map((vacante) => {

@@ -11,13 +11,17 @@ function claseEstatusSolicitud(estatus) {
 
 export default function SolicitudesVacante() {
     const { id } = useParams()
-    const { vacantes, cambiarEstatusAplicante } = useEmpresaVacantes()
+    const { vacantes, cargando, cambiarEstatusAplicante } = useEmpresaVacantes()
 
-    const vacante = vacantes.find((v) => v.id === id)
+    const vacante = vacantes.find((v) => String(v.id) === id)
 
     useEffect(() => {
         document.title = vacante ? `Solicitudes: ${vacante.titulo} | AMAC` : 'Solicitudes | AMAC'
     }, [vacante])
+
+    if (cargando) {
+        return <p role="status">Cargando solicitudes…</p>
+    }
 
     if (!vacante) {
         return (
@@ -41,7 +45,7 @@ export default function SolicitudesVacante() {
             <h1>Solicitudes para: {vacante.titulo}</h1>
             <p className="intro">
                 Total de postulaciones: <strong>{vacante.aplicantes.length}</strong> — Estatus de vacante:{' '}
-                <strong>{vacante.estatus}</strong>
+                <strong style={{ textTransform: 'capitalize' }}>{vacante.estado}</strong>
             </p>
 
             {vacante.aplicantes.length === 0 ? (
@@ -75,6 +79,7 @@ export default function SolicitudesVacante() {
                                     value={a.estatus}
                                     onChange={(e) => cambiarEstatusAplicante(vacante.id, a.id, e.target.value)}
                                 >
+                                    <option value="Enviada" disabled>Enviada</option>
                                     <option value="En revisión">En revisión</option>
                                     <option value="Aceptada">Aceptada</option>
                                     <option value="Rechazada">Rechazada</option>
