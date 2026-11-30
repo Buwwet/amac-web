@@ -9,18 +9,24 @@ Yo fui responsable de las páginas de `mis-solicitudes.html`, en la que los usua
 
 **Ricardo Miguel Villarreal De Ochoa**
 
+Entrega 2:
 Yo aporte los componentes globales del `Header`, `Navbar`, `Footer` y `HelpButton` que se usan en la mayoría de páginas,
 Además de ser responsable de las páginas `index.html`, `vacante.html`, `empresa-vacantes-html`, `extra/mi-perfil.html`, `404.html` y los componentes que requirieron.
 
 También dí de alta el Vercel (https://amac-web-six.vercel.app/).
 
+Entrega 3:
+Todos los componentes y páginas que cree en el entregable 2 los pase a React. Además fui el quien initializo toda la base de datos y puse las rutas para que el usuario pueda interactuar con la página. Tambien tome la desición de añadir un `image_url` a todas las tablas predeterminadas para tener logotipos y imagenes de vacante en nuestro sitio.
+
 
 **Jorge Eduardo Furber Rodríguez** 
 
+Entrega 2:
 Yo hice todo lo relacionado a las interfaces que ven las empresas, siendo `Mi-perfil-empresa`, `panel-vacante-empresa` y `solicitudes-recibidas-empresa`. Por esto mismo, los diseños son un poco distintos (aunque se mantiene la paleta de colores y la base de la página como tal), ya que el usuario-empresa no necesita las mismas configuraciones que el usuario-empleado. Estas páginas permiten a los reclutadores de empresas gestionar sus vacantes, revisar las métricas y dar seguimiento a las solicitudes de candidatos.
 
 **Manuel Pineda Arroyo**
 
+Entrega 2:
 Yo aporté los componentes de formularios `Tarjeta`, `GrupoCampos`, `CampoFormulario`, `Opcion`, `MensajeError` y `Nota`, que se usan en las páginas de acceso y registro,
 además de las reglas de accesibilidad globales de `base.css` (foco visible y enlace "Saltar al contenido").
 También soy responsable de las páginas `login.html` y `registro-candidato.html` y de los componentes que requirieron.
