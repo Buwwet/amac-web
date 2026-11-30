@@ -15,7 +15,7 @@ export function AMACProvider({children}) {
     // Recibe todos los vacantes con datos de filtro
     const getVacantes = async (filtro) => {
 
-        const query = supabase.from('vacantes').select(`
+        var query = supabase.from('vacantes').select(`
             *,
             perfiles (id, nombre, img_url)
         `).eq('estado', 'activa')
