@@ -61,7 +61,7 @@ export default function DetalleVacante() {
     };
 
     if (cargando && !vacante) {
-        return <p>Cargando detalle de la vacante…</p>;
+        return <div>Cargando ...</div>;
     }
 
     if (!vacante) {
@@ -83,145 +83,96 @@ export default function DetalleVacante() {
         <>
             {popup}
 
-            <div style={{ maxWidth: "850px", margin: "0 auto" }}>
-                <div style={{ marginBottom: "1rem" }}>
-                    <button
-                        type="button"
-                        className="btn btn-secundario"
-                        onClick={() => navigate(RUTAS.inicio)}
-                    >
-                        ← Volver a vacantes
-                    </button>
-                </div>
-
-                <div
-                    className="detalle-vacante"
-                    style={{
-                        backgroundColor: "#FFF5EB",
-                        border: "2px solid #F28C28",
-                        borderRadius: "12px",
-                        padding: "1.75rem",
-                        boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
-                    }}
+            <div style={{ marginBottom: "1rem" }}>
+                <button
+                    type="button"
+                    className="btn btn-secundario"
+                    onClick={() => navigate(RUTAS.inicio)}
                 >
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            flexWrap: "wrap",
-                            gap: "1rem",
-                            borderBottom: "1px solid #F5CBA7",
-                            paddingBottom: "1rem",
-                            marginBottom: "1.25rem",
-                        }}
-                    >
-                        <div>
-                            <h1 style={{ margin: "0 0 0.35rem 0" }}>{vacante.titulo}</h1>
-                            <p style={{ margin: 0, fontSize: "1.05rem" }}>
-                                <span className="negrita">{vacante.perfiles?.nombre}</span> · {vacante.ubicacion}
-                            </p>
-                        </div>
+                    ← Volver a vacantes
+                </button>
+            </div>
 
-                        {vacante.perfiles?.img_url && (
-                            <img
-                                className="logo-empresa"
-                                alt={`Logo de ${vacante.perfiles.nombre}`}
-                                src={vacante.perfiles.img_url}
-                                style={{
-                                    width: "64px",
-                                    height: "64px",
-                                    objectFit: "cover",
-                                    borderRadius: "8px",
-                                }}
-                            />
-                        )}
-                    </div>
+            <h1>Detalle de vacante</h1>
 
-                    <div
+            {/* Cabecera de empresa con espacio dedicado para su logotipo */}
+            <div
+                style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "1.25rem",
+                    margin: "1rem 0 1.5rem 0",
+                    flexWrap: "wrap",
+                }}
+            >
+                {vacante.perfiles?.img_url && (
+                    <img
+                        className="logo-empresa"
+                        alt={`Logo de ${vacante.perfiles.nombre}`}
+                        src={vacante.perfiles.img_url}
                         style={{
-                            display: "grid",
-                            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-                            gap: "0.75rem",
+                            width: "80px",
+                            height: "80px",
+                            objectFit: "contain",
+                            borderRadius: "10px",
+                            padding: "6px",
+                            border: "1px solid #E5E7EB",
                             backgroundColor: "#FFFFFF",
-                            padding: "1rem",
-                            borderRadius: "8px",
-                            marginBottom: "1.5rem",
+                            flexShrink: 0,
                         }}
-                    >
-                        <div>
-                            <span className="negrita">Salario mensual:</span>
-                            <p style={{ margin: "0.2rem 0 0 0" }}>${vacante.sueldo} MXN</p>
-                        </div>
-                        <div>
-                            <span className="negrita">Horario:</span>
-                            <p style={{ margin: "0.2rem 0 0 0" }}>{vacante.horario}</p>
-                        </div>
-                        <div>
-                            <span className="negrita">Categoría:</span>
-                            <p style={{ margin: "0.2rem 0 0 0" }}>{vacante.categoria}</p>
-                        </div>
-                        {vacante.telefono_contacto && (
-                            <div>
-                                <span className="negrita">Teléfono de contacto:</span>
-                                <p style={{ margin: "0.2rem 0 0 0" }}>{vacante.telefono_contacto}</p>
-                            </div>
-                        )}
-                    </div>
+                    />
+                )}
 
-                    {vacante.img_url && (
-                        <div style={{ marginBottom: "1.5rem", textAlign: "center" }}>
-                            <img
-                                alt={`Imagen de ${vacante.titulo}`}
-                                src={vacante.img_url}
-                                style={{
-                                    maxWidth: "100%",
-                                    maxHeight: "300px",
-                                    borderRadius: "8px",
-                                    objectFit: "cover",
-                                }}
-                            />
-                        </div>
-                    )}
-
-                    <div className="detalle-vacante-datos" style={{ display: "grid", gap: "1rem" }}>
-                        <div>
-                            <h2 style={{ fontSize: "1.1rem", marginBottom: "0.3rem" }}>Descripción del puesto</h2>
-                            <p style={{ margin: 0, lineHeight: 1.5 }}>{vacante.descripcion}</p>
-                        </div>
-
-                        <div>
-                            <h2 style={{ fontSize: "1.1rem", marginBottom: "0.3rem" }}>Requisitos</h2>
-                            <p style={{ margin: 0, lineHeight: 1.5 }}>{vacante.requisitos}</p>
-                        </div>
-
-                        {vacante.prestaciones && (
-                            <div>
-                                <h2 style={{ fontSize: "1.1rem", marginBottom: "0.3rem" }}>Prestaciones</h2>
-                                <p style={{ margin: 0, lineHeight: 1.5 }}>{vacante.prestaciones}</p>
-                            </div>
-                        )}
-                    </div>
-
-                    <div
-                        style={{
-                            marginTop: "1.75rem",
-                            paddingTop: "1.25rem",
-                            borderTop: "1px solid #F5CBA7",
-                            display: "flex",
-                            justifyContent: "flex-end",
-                        }}
-                    >
-                        <button
-                            type="button"
-                            aria-label="postularse"
-                            className="btn btn-primario"
-                            onClick={openFirstPopup}
-                        >
-                            POSTULARME
-                        </button>
-                    </div>
+                <div>
+                    <p style={{ margin: "0 0 0.25rem 0", fontSize: "1.2rem" }}>
+                        <span className="negrita">{vacante.titulo}</span> en {vacante.ubicacion}
+                    </p>
+                    <p style={{ margin: 0, color: "#4B5563" }}>
+                        <span className="negrita">{vacante.perfiles?.nombre}</span>
+                    </p>
                 </div>
+            </div>
+
+            <div className="detalle-vacante">
+                <div className="detalle-vacante-datos">
+                    {vacante.img_url && (
+                        <img alt={`Imagen de ${vacante.titulo}`} src={vacante.img_url} />
+                    )}
+                    <ul>
+                        <li>
+                            <p><span className="negrita">Requisitos: </span>{vacante.requisitos}</p>
+                        </li>
+                        <li>
+                            <p><span className="negrita">Ubicación: </span>{vacante.ubicacion}</p>
+                        </li>
+                        <li>
+                            <p><span className="negrita">Categoría: </span>{vacante.categoria}</p>
+                        </li>
+                        <li>
+                            <p><span className="negrita">Descripción: </span>{vacante.descripcion}</p>
+                        </li>
+                        <li>
+                            <p><span className="negrita">Horario: </span>{vacante.horario}</p>
+                        </li>
+                        <li>
+                            <p><span className="negrita">Salario: </span>${vacante.sueldo} al mes</p>
+                        </li>
+                        {vacante.prestaciones && (
+                            <li>
+                                <p><span className="negrita">Prestaciones: </span>{vacante.prestaciones}</p>
+                            </li>
+                        )}
+                        {vacante.telefono_contacto && (
+                            <li>
+                                <p><span className="negrita">Teléfono: </span>{vacante.telefono_contacto}</p>
+                            </li>
+                        )}
+                    </ul>
+                </div>
+
+                <a aria-label="postularse" className="btn btn-primario" onClick={openFirstPopup}>
+                    POSTULARME
+                </a>
             </div>
         </>
     );
