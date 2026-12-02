@@ -18,7 +18,7 @@ createRoot(document.getElementById('root')).render(
           <Route path='admin'>
               {/* TODO añadir app de admin */}
           </Route>
-          <Route path="/user/*" element={<App />}>
+          <Route path="/*" element={<App />}>
           </Route>
       </Routes>
         
