@@ -15,6 +15,23 @@ O puedes construirlo tú.
 
 `npm run dev` para correr el proyecto.
 
+
+*Cuentas de Prueba*
+
+Usuario
+
+giorgiofurberini@gmail.com
+
+pruebauser$
+
+
+Empresa
+
+contacto@espigaregia.mx
+
+EspigaRegia$
+
+
 # Integrantes y aportaciones
 **Valeria Edith Rodarte Martínez**
 
