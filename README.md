@@ -1,6 +1,19 @@
 # Importante
 
+## How to view
+Puedes ir directamente al sitio:
+
+
 Link a Vercel: https://amac-web-six.vercel.app/
+
+O puedes construirlo tú.
+
+
+`npm install`
+
+`.env.local` Se colocan los environment variables de la base de datos
+
+`npm run dev` para correr el proyecto.
 
 # Integrantes y aportaciones
 **Valeria Edith Rodarte Martínez**
@@ -34,6 +47,10 @@ También soy responsable de las páginas `login.html` y `registro-candidato.html
 Entrega 3:
 Hice en React las pantallas de inicio de sesión (RF-008), registro de candidato (RF-011, RF-012 y RF-013) y registro de empresa (RF-015), conectadas a Supabase Auth, y el navbar que cambia según la sesión y el rol, con el nombre del usuario y el botón SALIR (RF-009 y RF-010). Todas cumplen con la accesibilidad de RF-050: etiquetas visibles, foco visible y navegación con teclado. También pasé a React los componentes de formulario, corregí RutaProtegida y agregué rutas.js, validaciones.js y vercel.json.
 
+# Diagrama de la base de datos
+<img width="1212" height="580" alt="image" src="https://github.com/user-attachments/assets/dbc5d6a1-201b-49e1-a6fb-558769c94f03" />
+
+RLS es muy importante para asegurarnos que los usuarios solo puedan interactuar con lo que deban.
 
 # Requerimientos funcionales implementados
 
