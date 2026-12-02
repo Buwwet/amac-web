@@ -10,7 +10,7 @@ export default function VacanteItem({vacante}) {
             <p className="negrita">en {vacante.ubicacion}</p>
         </div>
         
-        <a href={"/user/vacante/" + vacante.id} className="btn btn-primario">
+        <a href={"/vacante/" + vacante.id} className="btn btn-primario">
             VER
         </a>
     </div>

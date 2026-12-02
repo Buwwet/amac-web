@@ -4,24 +4,24 @@
 // y el navbar, el login y RutaProtegida se actualizan solos.
 
 export const RUTAS = {
-    inicio: '/user/',
-    login: '/user/login',
-    registroCandidato: '/user/registro',
-    registroEmpresa: '/user/registro-empresa',
-    ayuda: '/user/ayuda',
+    inicio: '/',
+    login: '/login',
+    registroCandidato: '/registro',
+    registroEmpresa: '/registro-empresa',
+    ayuda: '/ayuda',
 
     // Candidato
-    perfilCandidato: '/user/perfil',
-    misSolicitudes: '/user/mis-solicitudes',
+    perfilCandidato: '/perfil',
+    misSolicitudes: '/mis-solicitudes',
 
     // Empresa
-    empresaVacantes: '/user/empresa/vacantes',
-    empresaCrearVacante: '/user/empresa/vacantes/nueva',
-    empresaSolicitudes: '/user/empresa/solicitudes',
-    perfilEmpresa: '/user/empresa/perfil',
+    empresaVacantes: '/empresa/vacantes',
+    empresaCrearVacante: '/empresa/vacantes/nueva',
+    empresaSolicitudes: '/empresa/solicitudes',
+    perfilEmpresa: '/empresa/perfil',
 
     // Admin
-    admin: '/user/admin',
+    admin: '/admin',
 }
 
 // RF-008: después de iniciar sesión, cada rol va a su página principal.
