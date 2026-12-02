@@ -25,6 +25,26 @@ nav.movil {
     }
 }
 
+nav.movil-vert {
+    display: flex;
+
+    flex-direction: column;
+
+    height: 100%;
+
+
+    justify-content: center;
+    align-items: center;
+
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    gap: 2rem;
+
+    img {
+        filter: invert();
+    }
+}
+
 nav.web {
     display: none;
     flex-direction: row;
@@ -73,6 +93,12 @@ nav a {
     color: black;
     background-color: var(--color-acento);
 }
+
+.btn-secundario {
+    color: black;
+    background-color: var(--color-btn-inhabilitado);
+}
+
 
 .max-w {
     width: 100%;
@@ -130,6 +156,58 @@ nav a {
     }
 }
 
+.menu-filtro {
+    display: flex;
+    background-color: var(--color-acento);
+
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 3 3rem;
+
+    padding: var(--espacio-s);
+
+    border: solid black 2px;
+    border-radius: 0.75rem;
+
+    display: flex;
+    flex-direction: row;
+
+    label {
+        text-align: center;
+    }
+
+    
+
+    input {
+        width: 100%;
+        background-color: transparent;
+        border: black 1px solid;
+    }
+
+    .item-menu-filtro {
+        display: flex;
+        flex-direction: column;
+
+
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+.centerer {
+    display: flex;
+    justify-content: center;
+}
+@media (min-width: 768px) { /* Escritorio */
+    .menu-filtro {
+        justify-self: center;
+        width: 50%;
+        justify-items: center;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+}
+
 /* COMPONENTES PARA LA PÁGINA index.html */
 .listado-vacantes-items {
     display: flex;
@@ -140,7 +218,7 @@ nav a {
     border: black 2px solid;
     border-radius: var(--radio);
 
-    padding: var(--radio) 0;
+    padding: var(--radio) 2rem;
 
     display: flex;
     flex-direction: column;
@@ -153,6 +231,22 @@ nav a {
     p {
         margin: 0;
     }
+
+    img {
+        max-height: 2rem;
+    }
+
+
+    .content-vacante {
+        gap: var(--radio);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        justify-content: center;
+        text-align: center;
+    }
 }
 
 @media (min-width: 768px) { /* Escritorio */
@@ -160,6 +254,24 @@ nav a {
         padding: calc(var(--radio) / 3) 0;
         flex-direction: row;
         justify-content: space-around;
+
+        .content-vacante {
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            padding: calc(var(--radio) / 3) 0;
+            flex-direction: row;
+            justify-content: left;
+            gap: calc(var(--radio) * 2);
+            justify-content: left;
+
+            margin-left: 1rem;
+            text-align: left;
+
+
+        }
     }
 }
 
@@ -185,6 +297,10 @@ nav a {
     
 }
 
+img.logo-empresa {
+    width: 10rem;
+}
+
 @media (min-width: 768px) { /* Escritorio */
     .detalle-vacante {
         a {
@@ -193,6 +309,10 @@ nav a {
     }
     .detalle-vacante-datos {
         flex-direction: row;
+
+        img {
+            width: 60%;
+        }
     }
 }
 
@@ -574,3 +694,255 @@ fieldset legend {
     width: auto;
     height: 10rem;
 }
+
+/* POPUPS */
+.popup-background {
+    position: fixed;
+    background-color: #0000004d;
+
+    z-index: 1;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.generic-popup-cont {
+    position: fixed;
+    display: flex;
+
+    top: 0;
+    left: 0;
+
+    z-index: 2;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.popup-generic {
+    z-index: 2;
+
+
+    width: 100%;
+
+    display: flex;
+
+    background-color: var(--color-fondo);
+
+    border-radius: 2rem;
+    margin: 1rem;
+    padding: 2rem 0rem;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    gap: 1rem;
+
+
+    a {
+        min-width: 80%;
+    }
+
+    p {
+        max-width: 80%;
+    }
+
+}
+
+
+@media (min-width: 768px) {
+    .popup-generic {
+        margin: 5rem;
+        width: 50%;
+    }
+}
+
+
+.popup-movil {
+
+    z-index: 2
+    ;
+    position: absolute;
+    display: flex;
+
+    background-color: var(--color-primario);
+    color: var(--color-fondo);
+
+    width: calc(100% - 2rem);
+    margin: 1rem;
+
+    justify-content: center;
+    align-items: center;
+
+    top: 10vh;
+}
+/* =========================================================
+   NAVBAR CON SESIÓN (login / registro)
+   ========================================================= */
+
+/* El logo ahora es un enlace al inicio */
+.logo-inicio {
+    float: left;
+    display: block;
+    height: 100%;
+}
+
+/* Botón de menú en celular (antes era solo una imagen) */
+.btn-menu {
+    display: grid;
+    place-content: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    margin-right: var(--espacio-m);
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+header .btn-menu img {
+    float: none;
+    height: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav.movil { gap: var(--espacio-s); }
+
+/* Enlaces y zona de sesión en escritorio */
+nav.web .nav-enlaces,
+nav.web .nav-sesion {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+nav a,
+.nav-salir {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem; /* 44 px para tocar fácil */
+    white-space: nowrap;
+}
+
+/* Perfil: avatar + nombre */
+.nav-perfil {
+    gap: 0.625rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-perfil__nombre {
+    max-width: 12ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.avatar,
+header img.avatar,
+nav.movil img.avatar,
+nav.movil-vert img.avatar {
+    float: none;
+    filter: none; /* el menú invierte los íconos; el logo de la empresa no */
+    display: grid;
+    place-content: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    font-family: var(--fuente-base);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-primario);
+    background: var(--color-fondo);
+    border: 2px solid var(--color-acento);
+}
+
+/* Botón "SALIR": se ve como enlace pero es un botón (no navega, hace una acción) */
+.nav-salir {
+    padding: 0;
+    font: inherit;
+    color: var(--color-fondo);
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-salir--movil { font-size: inherit; }
+
+/* "REGISTRARSE" resalta como botón */
+.nav-registrarse {
+    padding: 0 1rem;
+    color: var(--color-texto);
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--color-acento);
+    border-radius: var(--radio);
+}
+
+.nav-registrarse:hover { background: var(--color-acento-oscuro); }
+
+@media (min-width: 768px) { /* Escritorio */
+    nav.web {
+        width: auto;
+        margin-left: 0;
+        padding: 0 2rem 0 1rem;
+        justify-content: space-between;
+        gap: 2rem;
+        font-size: 1.125rem; /* 18 px: cabe en tablet sin cortar */
+    }
+}
+
+/* Tablet: solo el avatar (sin el nombre) para que quepa todo el menú */
+@media (min-width: 768px) and (max-width: 1099px) {
+    nav.web { gap: 1rem; padding-right: 1rem; }
+    nav.web .nav-enlaces,
+    nav.web .nav-sesion { gap: 1rem; }
+    nav.web .nav-perfil__nombre {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+@media (min-width: 1200px) {
+    nav.web { font-size: 1.5rem; }
+}
+
+/* Botón deshabilitado mientras se envía el formulario */
+button.btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+/* Segunda pregunta debajo del formulario ("¿Eres una empresa?") */
+.pregunta-cuenta--secundaria { margin-top: var(--espacio-s); }
+
+/* Tarjeta de "¡Tu cuenta fue creada!" */
+.registro-listo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-m);
+    font-size: 1.25rem;
+}
+
+.registro-listo .nota { margin: 0; }

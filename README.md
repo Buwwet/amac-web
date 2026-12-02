@@ -9,22 +9,61 @@ Yo fui responsable de las páginas de `mis-solicitudes.html`, en la que los usua
 
 **Ricardo Miguel Villarreal De Ochoa**
 
+Entrega 2:
 Yo aporte los componentes globales del `Header`, `Navbar`, `Footer` y `HelpButton` que se usan en la mayoría de páginas,
 Además de ser responsable de las páginas `index.html`, `vacante.html`, `empresa-vacantes-html`, `extra/mi-perfil.html`, `404.html` y los componentes que requirieron.
 
 También dí de alta el Vercel (https://amac-web-six.vercel.app/).
 
+Entrega 3:
+Todos los componentes y páginas que cree en el entregable 2 los pase a React. Además fui el quien initializo toda la base de datos y puse las rutas para que el usuario pueda interactuar con la página. Tambien tome la desición de añadir un `image_url` a todas las tablas predeterminadas para tener logotipos y imagenes de vacante en nuestro sitio.
+
 
 **Jorge Eduardo Furber Rodríguez** 
 
+Entrega 2:
 Yo hice todo lo relacionado a las interfaces que ven las empresas, siendo `Mi-perfil-empresa`, `panel-vacante-empresa` y `solicitudes-recibidas-empresa`. Por esto mismo, los diseños son un poco distintos (aunque se mantiene la paleta de colores y la base de la página como tal), ya que el usuario-empresa no necesita las mismas configuraciones que el usuario-empleado. Estas páginas permiten a los reclutadores de empresas gestionar sus vacantes, revisar las métricas y dar seguimiento a las solicitudes de candidatos.
 
 **Manuel Pineda Arroyo**
 
+Entrega 2:
 Yo aporté los componentes de formularios `Tarjeta`, `GrupoCampos`, `CampoFormulario`, `Opcion`, `MensajeError` y `Nota`, que se usan en las páginas de acceso y registro,
 además de las reglas de accesibilidad globales de `base.css` (foco visible y enlace "Saltar al contenido").
 También soy responsable de las páginas `login.html` y `registro-candidato.html` y de los componentes que requirieron.
 
+Entrega 3:
+Hice en React las pantallas de inicio de sesión (RF-008), registro de candidato (RF-011, RF-012 y RF-013) y registro de empresa (RF-015), conectadas a Supabase Auth, y el navbar que cambia según la sesión y el rol, con el nombre del usuario y el botón SALIR (RF-009 y RF-010). Todas cumplen con la accesibilidad de RF-050: etiquetas visibles, foco visible y navegación con teclado. También pasé a React los componentes de formulario, corregí RutaProtegida y agregué rutas.js, validaciones.js y vercel.json.
+
+
+# Requerimientos funcionales implementados
+
+| Feature | Implementación hecha | Nivel de cumplimiento |
+|---|---|---|
+| Consultar vacantes (RF-001) | El listado lee de Supabase solo las vacantes con estado `activa`. | ✅ Completo |
+| Filtrar vacantes (RF-002) | Filtros por horario y categoría. Falta el mensaje "No hay vacantes para mostrar" y el filtro "Fines de semana" no coincide con el valor guardado. | 🟡 Parcial |
+| Detalle de vacante (RF-003) | Muestra puesto, empresa, sueldo, ubicación, horario, categoría, descripción, requisitos y prestaciones; el teléfono solo si la empresa lo habilitó. | ✅ Completo |
+| Postularme (RF-004) | Botón POSTULARME con confirmación; la base de datos bloquea a candidatos no aprobados y postulaciones repetidas. Falta que la pantalla avise cuando se bloquea (hoy siempre dice "Postulación exitosa"). | 🟡 Parcial |
+| Mis solicitudes (RF-005) | Lista de postulaciones con vacante, empresa y estatus; el estatus se actualiza en tiempo real; mensaje cuando no hay solicitudes. Falta mostrar la fecha de aplicación. | 🟡 Parcial |
+| Cancelar solicitud (RF-006) | Botón con confirmación, solo en solicitudes "Enviada" o "En revisión". La pantalla intenta borrar la fila, pero no hay política RLS de borrado: la solicitud no se cancela en la base de datos. Debe cambiar el estatus a "Cancelada". | ❌ Pendiente |
+| Buscar vacantes (RF-007) | Búsqueda por título y ubicación. Falta buscar por empresa, ignorar mayúsculas en lo que escribe el usuario y el mensaje sin resultados. | 🟡 Parcial |
+| Iniciar sesión (RF-008) | Correo y contraseña; mensaje de campo obligatorio; mensaje genérico con datos incorrectos; redirige según el rol (candidato, empresa o admin). | ✅ Completo |
+| Cerrar sesión (RF-009) | Botón SALIR en el navbar; cierra la sesión y regresa al inicio; las páginas protegidas mandan al login. | ✅ Completo |
+| Acceso según el rol (RF-010) | `RutaProtegida` en todas las páginas de candidato, empresa y admin; navbar distinta por rol; políticas RLS en las tres tablas. | ✅ Completo |
+| Registrar candidato (RF-011) | Nombre, apellidos, edad, colonia, correo, celular y contraseña; no permite correos repetidos; cuenta pendiente de aprobación. Falta: registro solo con celular, medio preferido, sexo, estudios y calle. | 🟡 Parcial |
+| Perfil profesional (RF-012) | Experiencia laboral y habilidades en el registro, guardadas en `perfiles`. | ✅ Completo |
+| Términos y privacidad (RF-013) | Ambas casillas obligatorias para registrarse. Falta guardar la fecha y la versión aceptada. | 🟡 Parcial |
+| Editar perfil del candidato (RF-014) | Datos precargados (nombre, teléfono, colonia, edad, experiencia) y confirmación al guardar. | ✅ Completo |
+| Registrar empresa (RF-015) | Nombre, giro, teléfono, colonia, correo y contraseña (versión simplificada de la Entrega 3). Falta: RFC, dirección completa y datos de contacto. | 🟡 Parcial |
+| Editar perfil de empresa (RF-017) | Nombre, teléfono, colonia y giro precargados, con confirmación. Falta logo, banner y dirección completa. | 🟡 Parcial |
+| Publicar vacante (RF-019) | Formulario con todos los campos obligatorios validados; teléfono solo si se eligen postulaciones por teléfono. | ✅ Completo |
+| Mis vacantes (RF-020) | Lista de las vacantes de la empresa con fecha, estado y número de solicitudes. | ✅ Completo |
+| Pausar / reactivar / cerrar vacante (RF-021) | Botones para pausar, reactivar y cerrar; la vacante pausada desaparece del listado público. Falta editar los datos de la vacante. | 🟡 Parcial |
+| Solicitudes recibidas (RF-022) | Por vacante: nombre, edad, colonia y experiencia del candidato. | ✅ Completo |
+| Cambiar estatus de solicitud (RF-024) | Selector En revisión / Aceptada / Rechazada; el candidato lo ve en Mis solicitudes. | ✅ Completo |
+| Accesibilidad (RF-050) | Login, registros y publicar vacante: etiquetas visibles, errores accesibles, foco visible y teclado. En otras páginas faltan detalles (p. ej. el ícono de filtros no se puede usar con teclado). | 🟡 Parcial |
+| Botón Llamar (RF-051) | El detalle muestra el teléfono cuando la vacante lo tiene. Falta el botón "Llamar" (`<a href="tel:...">`). | 🟡 Parcial |
+| Ayuda de AMAC (RF-052) | Botón de ayuda visible en todas las páginas y teléfono en el pie. Falta que el número permita llamar y la página de ayuda. | 🟡 Parcial |
+| Aprobar candidatos (RF-054) | Panel de administrador para aprobar o revocar cuentas de candidatos y empresas. Requiere políticas RLS para que el admin vea todos los perfiles y cambie `aprobado`. | 🟡 Parcial |
 
 # Estilos
 
